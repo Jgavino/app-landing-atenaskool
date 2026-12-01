@@ -15,10 +15,10 @@ import Pie from '../components/Pie.astro';
 import { ATENASKOOL_SUPABASE_KEY, ATENASKOOL_SUPABASE_URL } from 'astro:env/server';
 import { armarPlanes, obtenerPlanes } from '../lib/planes';
 
-// Planes vigentes (lo que el Admin SaaS configura en AtenaSkool). La respuesta queda 5 min en la caché de Vercel
-// y se sirve la anterior mientras se renueva, así la base no recibe una consulta por visita.
-const { datos, enVivo } = await obtenerPlanes({ url: ATENASKOOL_SUPABASE_URL, clave: ATENASKOOL_SUPABASE_KEY });
-Astro.response.headers.set('Cache-Control', enVivo ? 'public, s-maxage=300, stale-while-revalidate=86400' : 'public, s-maxage=60');
+// Planes vigentes (lo que el Admin SaaS configura en AtenaSkool), leídos al compilar. La landing es estática:
+// se publica en cualquier hosting (Cloudflare Pages, GitHub Pages, un bucket) y el flujo «Landing · publicar»
+// la vuelve a compilar cada día para tomar los precios nuevos. Sin conexión a la base usa los planes base.
+const { datos } = await obtenerPlanes({ url: ATENASKOOL_SUPABASE_URL, clave: ATENASKOOL_SUPABASE_KEY });
 const vista = armarPlanes(datos);
 ---
 <Base

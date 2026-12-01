@@ -1,22 +1,19 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel';
 
-// Landing de AtenaSkool (atenaskool.com): renderizada en el servidor (Vercel), para mostrar los planes
-// vigentes de la base. SITIO_URL cambia el dominio solo si hace falta (por ejemplo, en una vista previa).
+// Landing de AtenaSkool (atenaskool.com): sitio estático, sin depender de un proveedor de hosting.
+// Los planes se leen de la base al compilar. SITIO_URL cambia el dominio solo si hace falta (por ejemplo, en una vista previa).
 const site = process.env.SITIO_URL ?? 'https://atenaskool.com';
 export default defineConfig({
   site,
-  output: 'server',
-  adapter: vercel(),
+  output: 'static',
   trailingSlash: 'never',
-  // La portada se arma en el servidor: el sitemap la recibe explícita
-  integrations: [sitemap({ customPages: [`${site}/`] })],
-  build: { inlineStylesheets: 'auto' },
+  build: { inlineStylesheets: 'auto', format: 'file' },
+  integrations: [sitemap()],
   env: {
     schema: {
-      // Solo en el servidor: nunca llegan al navegador
+      // Solo al compilar: nunca llegan al navegador
       ATENASKOOL_SUPABASE_URL: envField.string({ context: 'server', access: 'secret', optional: true }),
       ATENASKOOL_SUPABASE_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
     },
