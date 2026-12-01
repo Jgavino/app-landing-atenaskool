@@ -1,0 +1,11 @@
+# Cabeceras para Cloudflare Pages (y hostings compatibles con _headers)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/producto/*
+  Cache-Control: public, max-age=604800
+/marca/*
+  Cache-Control: public, max-age=604800
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
