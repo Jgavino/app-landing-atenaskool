@@ -1,0 +1,57 @@
+---
+import { SITIO, enlaceWhatsapp } from '../data/sitio';
+import type { VistaPlanes } from '../lib/planes';
+interface Props { vista: VistaPlanes }
+const { vista } = Astro.props;
+const faq = [
+  { p: '¿Sirve para Inicial, Primaria y Secundaria?', r: 'Sí. Cada nivel trae sus grados y las áreas del CNEB con sus competencias. Inicial y Primaria califican con la escala AD, A, B y C, y Secundaria puede usar escala literal o vigesimal.' },
+  { p: '¿Genera las libretas?', r: 'Sí. Con las notas del periodo armas el informe de progreso de cada estudiante, con conclusiones descriptivas y asistencia, listo para imprimir o para que la familia lo descargue del portal.' },
+  { p: '¿Qué ven los padres de familia?', r: 'Desde su celular ven la asistencia, las notas publicadas, el horario, el calendario, los comunicados, sus pagos y pueden justificar faltas. Cada familia ve solo a sus hijos.' },
+  { p: '¿Necesito instalar algo?', r: 'No. AtenaSkool funciona en el navegador de la computadora, tablet o celular. Solo necesitas internet.' },
+  { p: '¿Cómo funcionan las pensiones?', r: 'Defines la matrícula y las pensiones del año y el sistema genera el cronograma de cada alumno, con becas y descuentos. En caja cobras con efectivo, Yape, Plin, tarjeta o transferencia y entregas un recibo. Las pensiones de educación están exoneradas de IGV.' },
+  { p: '¿Puedo emitir constancias?', r: 'Sí: de matrícula, de estudios, de vacante, de no adeudo, de conducta y certificados de estudios. Cada una lleva número correlativo y un código que cualquier institución puede verificar en línea.' },
+  { p: '¿Mis datos son míos?', r: 'Sí. Puedes exportar a Excel alumnos, matrículas, asistencia, notas, cobros y reportes en cualquier momento.' },
+  { p: '¿Puedo tener varios locales?', r: 'Sí. Según tu plan incluyes uno o más locales y puedes sumar locales adicionales, cada uno con sus cajas y aulas.' },
+  { p: '¿Hay permanencia mínima?', r: `Los planes mensuales no tienen permanencia.${vista.descuento > 0 ? ` Si pagas el año por adelantado, tienes ${vista.descuento}% de descuento.` : ''}${vista.diasPrueba > 0 ? ` Además, empiezas con ${vista.diasPrueba} días de prueba.` : ''}` },
+  { p: '¿Incluye clases en vivo o grabaciones?', r: 'No. AtenaSkool se enfoca en la gestión del colegio. Para clases virtuales puedes seguir usando la plataforma que prefieras.' },
+];
+---
+<section id="preguntas" class="seccion preguntas">
+  <div class="contenedor rejilla">
+    <div>
+      <h2 class="titulo" data-r>Resolvemos tus dudas</h2>
+      <p class="intro" data-r style="--i:1">
+        ¿No encuentras tu respuesta? Escríbenos por <a href={enlaceWhatsapp('Hola, tengo una consulta sobre AtenaSkool.')} target="_blank" rel="noopener">WhatsApp al {SITIO.whatsappTexto}</a> y te respondemos a la brevedad.
+      </p>
+      <img src="/marca/atena-saludo.svg" alt="" width="200" height="190" class="mascota" data-r style="--i:2" />
+    </div>
+    <div class="lista">
+      {faq.map((f, i) => (
+        <details data-r style={`--i:${i % 4}`} open={i === 0}>
+          <summary>{f.p}<span aria-hidden="true"></span></summary>
+          <p>{f.r}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .preguntas { background: var(--superficie); }
+  .rejilla { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); }
+  .intro a { color: var(--marca); font-weight: 700; }
+  .mascota { width: 240px; margin-top: 32px; }
+  .lista { display: grid; gap: 10px; }
+  details { background: var(--fondo); border-radius: 16px; padding: 0 22px; transition: background-color 200ms; }
+  details[open] { background: var(--menta); }
+  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 20px 0; font-weight: 700; font-size: 1.06rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary span { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--superficie); }
+  summary span::before, summary span::after { content: ''; position: absolute; left: 8px; top: 13px; width: 12px; height: 2px; background: var(--tinta); transition: transform 250ms var(--ease); }
+  summary span::after { transform: rotate(90deg); }
+  details[open] summary span::after { transform: rotate(0); }
+  details p { padding-bottom: 20px; font-size: 1rem; }
+  details[open] p { animation: abre 350ms var(--ease); }
+  @keyframes abre { from { opacity: 0; transform: translateY(-6px); } }
+  @media (max-width: 900px) { .rejilla { grid-template-columns: 1fr; } .mascota { display: none; } }
+</style>

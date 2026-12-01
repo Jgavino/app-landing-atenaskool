@@ -1,0 +1,95 @@
+---
+import { enlaceWhatsapp } from '../data/sitio';
+const palabras = ['nidos de Inicial', 'colegios de Primaria', 'colegios de Secundaria', 'instituciones educativas', 'redes de colegios'];
+---
+<section id="inicio" class="portada oscuro">
+  <div class="contenedor rejilla">
+    <div class="texto">
+      <h1 class="entra" style="--i:0">Tu colegio, en orden.</h1>
+      <p class="rota entra" style="--i:1" aria-live="polite">
+        El software para <span class="palabra" data-rota={JSON.stringify(palabras)}>{palabras[0]}</span>
+      </p>
+      <p class="apoyo entra" style="--i:2">
+        AtenaSkool reúne la matrícula, la asistencia, las notas con la escala del CNEB, los horarios, las pensiones, las constancias y el portal de las familias en una sola app. Fácil para tus docentes y tranquila para los padres.
+      </p>
+      <div class="botones entra" style="--i:3">
+        <a class="btn btn-primario" href={enlaceWhatsapp('Hola, quiero una demo gratis de AtenaSkool para mi colegio.')} target="_blank" rel="noopener">
+          Solicita una demo gratis
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-claro" href="#producto">Ver el producto</a>
+      </div>
+      <ul class="checks entra" style="--i:4">
+        <li>Sin instalar nada</li>
+        <li>Libretas y constancias al estilo del MINEDU</li>
+        <li>Te acompañamos en el arranque</li>
+      </ul>
+    </div>
+
+    <div class="escena" aria-label="Inicio de AtenaSkool">
+      <figure class="pantalla">
+        <img src="/producto/inicio.jpg" width="1600" height="1000" alt="Inicio de AtenaSkool: asistencia del día, alumnos matriculados, permisos y cobros" fetchpriority="high" />
+      </figure>
+      <div class="aviso a1" aria-hidden="true">
+        <span class="punto"></span>
+        <div><b>Asistencia tomada</b><small>3.er año A · 28 presentes · 07:52</small></div>
+      </div>
+      <div class="aviso a2" aria-hidden="true">
+        <span class="sello">AD</span>
+        <div><b>Libreta publicada</b><small>III Bimestre · las familias ya la ven</small></div>
+      </div>
+      <img class="mascota" src="/marca/atena-saludo.svg" width="512" height="512" alt="" aria-hidden="true" />
+    </div>
+  </div>
+  <a href="#para-quien" class="raton" aria-label="Bajar a la siguiente sección"><span></span></a>
+</section>
+
+<style>
+  .portada { position: relative; overflow: hidden; padding: 136px 0 96px; min-height: 100svh; display: flex; align-items: center; }
+  .portada::before { content: ''; position: absolute; width: 60vw; aspect-ratio: 1; right: -18vw; top: -22vw; border-radius: 50%; background: var(--noche-2); animation: deriva 18s ease-in-out infinite alternate; }
+  .rejilla { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  h1 { font-size: clamp(2.6rem, 5.6vw, 5.2rem); max-width: 15ch; }
+  .rota { font-family: var(--f-marca); font-weight: 800; font-size: clamp(1.35rem, 2.3vw, 2rem); margin-top: 18px; color: var(--noche-texto); min-height: 2.4em; }
+  .palabra { color: var(--marca-clara); display: inline-block; transition: opacity 260ms var(--ease), transform 260ms var(--ease); }
+  .palabra.sale { opacity: 0; transform: translateY(-10px); }
+  .apoyo { margin-top: 18px; font-size: clamp(1.02rem, 1.3vw, 1.15rem); max-width: 52ch; color: var(--noche-texto); }
+  .botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; padding: 0; margin: 26px 0 0; font-size: 0.95rem; color: var(--noche-texto); }
+  .checks li { display: flex; align-items: center; gap: 8px; }
+  .checks li::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: var(--marca) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat; }
+
+  .entra { animation: subir 900ms var(--ease) both; animation-delay: calc(120ms + var(--i) * 110ms); }
+  @keyframes subir { from { opacity: 0; transform: translateY(26px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+
+  .escena { position: relative; perspective: 1400px; }
+  .pantalla { margin: 0; border-radius: 16px; overflow: hidden; background: #fff; outline: 10px solid var(--noche-2); transform-origin: left center; animation: escenario 1300ms var(--ease) 250ms both; }
+  @keyframes escenario { from { opacity: 0; transform: rotateY(-14deg) rotateX(8deg) translateY(40px) scale(0.94); } to { opacity: 1; transform: rotateY(-6deg) rotateX(2deg); } }
+  .aviso { position: absolute; display: flex; align-items: center; gap: 12px; background: #fff; color: var(--tinta); padding: 12px 16px; border-radius: 14px; box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.5); /* taste-skill-ignore: avisos flotantes */ font-size: 0.9rem; line-height: 1.3; animation: aparece 700ms var(--ease) both, flota 5s ease-in-out infinite; }
+  .aviso b { display: block; }
+  .aviso small { color: var(--tinta-2); font-size: 0.82rem; }
+  .a1 { left: -6%; bottom: 14%; animation-delay: 1.1s, 1.8s; }
+  .a2 { right: -3%; top: -6%; animation-delay: 1.5s, 2.4s; }
+  .punto { width: 12px; height: 12px; border-radius: 50%; background: #1fc39a; animation: anillo 1.8s ease-out infinite; flex: none; }
+  .sello { display: grid; place-items: center; min-width: 38px; height: 30px; border-radius: 8px; background: #e8f1fb; color: var(--medicina); font-weight: 800; font-size: 0.8rem; }
+  .mascota { position: absolute; width: clamp(96px, 11vw, 150px); right: 0; bottom: -12%; animation: aparece 700ms var(--ease) 1.9s both, flota 4s ease-in-out 2.6s infinite; }
+  @keyframes aparece { from { opacity: 0; transform: translateY(16px) scale(0.85); } to { opacity: 1; transform: none; } }
+  @keyframes flota { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+  @keyframes anillo { from { box-shadow: 0 0 0 0 rgb(31 195 154 / 0.55); } to { box-shadow: 0 0 0 12px rgb(31 195 154 / 0); } }
+  @keyframes deriva { to { transform: translate(-8vw, 6vw) scale(1.1); } }
+  .pulso { animation: pulso 2.8s ease-in-out 2s infinite; }
+  @keyframes pulso { 0%, 100% { box-shadow: 0 0 0 0 rgb(95 205 195 / 0.45); } 60% { box-shadow: 0 0 0 14px rgb(95 205 195 / 0); } }
+
+  .raton { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; width: 26px; height: 40px; border-radius: 14px; border: 2px solid rgb(255 255 255 / 0.4); }
+  .raton span { position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: rueda 1.8s ease-in-out infinite; }
+  @keyframes rueda { 0% { opacity: 0; transform: translateY(-2px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+
+  @media (max-width: 980px) {
+    .portada { padding-top: 112px; }
+    .rejilla { grid-template-columns: 1fr; }
+    .escena { margin-top: 24px; }
+    .a1 { left: 2%; bottom: -10%; }
+    .a2 { right: 2%; top: -8%; }
+    .raton { display: none; }
+  }
+  @media (max-width: 520px) { .a2 { display: none; } .aviso { font-size: 0.82rem; } }
+</style>

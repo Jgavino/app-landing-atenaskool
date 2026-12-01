@@ -1,0 +1,42 @@
+---
+import { SITIO, enlaceWhatsapp } from '../data/sitio';
+const links = [
+  { href: '#funciones', t: 'Funciones' },
+  { href: '#portal', t: 'Familias' },
+  { href: '#planes', t: 'Planes' },
+  { href: '#preguntas', t: 'Preguntas' },
+];
+---
+<header class="nav" data-nav>
+  <div class="contenedor fila">
+    <a href="#inicio" class="logo" aria-label="AtenaSkool, inicio">
+      <img src="/marca/atena-saludo.svg" alt="" width="34" height="34" />
+      <span>Atena<em>Skool</em></span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul>{links.map((l) => <li><a href={l.href}>{l.t}</a></li>)}</ul>
+    </nav>
+    <div class="acciones">
+      <a class="ingresar" href={`${SITIO.app}/ingresar`}>Ingresar</a>
+      <a class="btn btn-primario chico" href={enlaceWhatsapp('Hola, quiero una demo de AtenaSkool para mi colegio.')} target="_blank" rel="noopener">Pide tu demo</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; color: #fff; transition: background-color 300ms var(--ease), color 300ms var(--ease); }
+  .nav.solida { background: var(--fondo); color: var(--tinta); }
+  .fila { display: flex; align-items: center; gap: 28px; height: 72px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--f-marca); font-weight: 900; font-size: 1.35rem; letter-spacing: -0.01em; }
+  .logo { font-family: var(--f-logo); font-weight: 400; }
+  .logo img { width: 38px; height: 36px; }
+  .logo em { font-style: normal; color: var(--ambar); }
+  nav { margin-left: auto; }
+  ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  ul a, .ingresar { text-decoration: none; font-weight: 600; font-size: 0.96rem; padding: 10px 14px; border-radius: 999px; opacity: 0.86; transition: opacity 160ms, background-color 160ms; }
+  ul a:hover, .ingresar:hover { opacity: 1; background: rgb(127 127 127 / 0.14); }
+  .acciones { display: flex; align-items: center; gap: 6px; }
+  .chico { min-height: 44px; padding: 0 20px; font-size: 0.95rem; }
+  @media (max-width: 900px) { nav { display: none; } .acciones { margin-left: auto; } }
+  @media (max-width: 420px) { .ingresar { display: none; } }
+</style>

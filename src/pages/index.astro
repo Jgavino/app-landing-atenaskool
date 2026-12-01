@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Navegacion from '../components/Navegacion.astro';
+import Portada from '../components/Portada.astro';
+import ParaQuien from '../components/ParaQuien.astro';
+import Funciones from '../components/Funciones.astro';
+import Producto from '../components/Producto.astro';
+import Portal from '../components/Portal.astro';
+import Pasos from '../components/Pasos.astro';
+import Seguridad from '../components/Seguridad.astro';
+import Planes from '../components/Planes.astro';
+import Preguntas from '../components/Preguntas.astro';
+import Contacto from '../components/Contacto.astro';
+import Pie from '../components/Pie.astro';
+import { ATENASKOOL_SUPABASE_KEY, ATENASKOOL_SUPABASE_URL } from 'astro:env/server';
+import { armarPlanes, obtenerPlanes } from '../lib/planes';
+
+// Planes vigentes (lo que el Admin SaaS configura en AtenaSkool). La respuesta queda 5 min en la caché de Vercel
+// y se sirve la anterior mientras se renueva, así la base no recibe una consulta por visita.
+const { datos, enVivo } = await obtenerPlanes({ url: ATENASKOOL_SUPABASE_URL, clave: ATENASKOOL_SUPABASE_KEY });
+Astro.response.headers.set('Cache-Control', enVivo ? 'public, s-maxage=300, stale-while-revalidate=86400' : 'public, s-maxage=60');
+const vista = armarPlanes(datos);
+---
+<Base
+  titulo="AtenaSkool · Software de gestión escolar para colegios del Perú"
+  descripcion="Matrícula, asistencia, notas por competencias del CNEB, libretas, horarios, pensiones, constancias y portal de familias en una sola app web para nidos y colegios de Inicial, Primaria y Secundaria."
+>
+  <Navegacion />
+  <main>
+    <Portada />
+    <ParaQuien />
+    <Funciones />
+    <Producto />
+    <Portal />
+    <Pasos />
+    <Seguridad />
+    <Planes vista={vista} />
+    <Preguntas vista={vista} />
+    <Contacto vista={vista} />
+  </main>
+  <Pie />
+</Base>

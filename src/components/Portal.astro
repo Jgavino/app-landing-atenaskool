@@ -1,0 +1,36 @@
+---
+const puntos = [
+  'Asistencia del día y del mes, con hora de ingreso',
+  'Notas de los periodos que el colegio publica, y la libreta en PDF',
+  'Horario, calendario de exámenes y feriados',
+  'Comunicados con confirmación de lectura',
+  'Estado de cuenta de pensiones y recibos',
+  'Justificación de faltas y permisos sin ir al colegio',
+  'Carné con QR para marcar el ingreso',
+];
+---
+<section id="portal" class="seccion portal">
+  <div class="contenedor rejilla">
+    <div>
+      <h2 class="titulo" data-r>Las familias, al tanto sin llamar a secretaría</h2>
+      <p class="intro" data-r style="--i:1">Cada apoderado entra con su usuario y ve solo a sus hijos. Los estudiantes de Secundaria pueden tener su propia cuenta.</p>
+      <ul data-r style="--i:2">{puntos.map((p) => <li>{p}</li>)}</ul>
+    </div>
+    <div class="telefono" data-r style="--i:1">
+      <img src="/producto/portal.jpg" width="780" height="1688" alt="Portal de familias de AtenaSkool en el celular" loading="lazy" />
+      <img class="mascota" src="/marca/atena-saludo.svg" width="200" height="190" alt="" aria-hidden="true" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  ul { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 12px; }
+  li { display: flex; gap: 12px; font-size: 1.02rem; }
+  li::before { content: ''; flex: none; width: 22px; height: 22px; border-radius: 50%; margin-top: 1px; background: var(--marca) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat; }
+  .telefono { position: relative; justify-self: center; width: min(320px, 80vw); border-radius: 44px; padding: 12px; background: var(--noche); box-shadow: 0 50px 90px -40px rgb(23 36 82 / .55); }
+  .telefono > img:first-child { border-radius: 34px; max-height: 620px; width: 100%; object-fit: cover; object-position: top; }
+  .mascota { position: absolute; width: 120px; left: -70px; bottom: 40px; animation: flota 5s ease-in-out infinite; }
+  @keyframes flota { 50% { transform: translateY(-10px) rotate(-3deg); } }
+  @media (max-width: 900px) { .rejilla { grid-template-columns: 1fr; } .mascota { left: -20px; width: 90px; } }
+</style>

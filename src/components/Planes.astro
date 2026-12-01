@@ -1,0 +1,89 @@
+---
+import type { VistaPlanes } from '../lib/planes';
+import { enlaceWhatsapp } from '../data/sitio';
+// Precios, descuento anual, límites y funciones vienen de la base (publico_planes), ver pages/index.astro
+interface Props { vista: VistaPlanes }
+const { vista } = Astro.props;
+const destello = '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />';
+---
+<section id="planes" class="seccion planes">
+  <div class="contenedor">
+    <h2 class="titulo" data-r>Elige el plan que crece contigo</h2>
+    <p class="intro" data-r style="--i:1">Sin costos ocultos. Empieza con lo esencial y suma alumnos, usuarios o locales cuando tu colegio crezca.</p>
+
+    {vista.descuento > 0 && (
+      <div class="periodo" role="radiogroup" aria-label="Forma de pago" data-r style="--i:2" data-periodo>
+        <button role="radio" aria-checked="true" data-p="mes">Mensual</button>
+        <button role="radio" aria-checked="false" data-p="anio">Anual <span>-{vista.descuento}%</span></button>
+      </div>
+    )}
+
+    <div class="tarjetas" style={`--n:${vista.tarjetas.length}`}>
+      {vista.tarjetas.map((p, i) => (
+        <article class:list={['plan', { destacado: p.destacado }]} data-r style={`--i:${i}`}>
+          {p.destacado && <span class="sello">El más elegido</span>}
+          <h3>{p.nombre}</h3>
+          {p.para && <p class="para">{p.para}</p>}
+          <p class="precio">
+            <span class="mon">S/</span><b data-mes={p.mensual} data-anio={p.anual}>{p.mensual}</b>
+            <span class="per" data-per-mes="/mes" data-per-anio="/año">/mes</span>
+          </p>
+          <p class="nota" data-nota-mes="Pago mensual, sin permanencia" data-nota-anio={`Equivale a S/ ${p.anualAlMes} al mes`}>Pago mensual, sin permanencia</p>
+          <a class:list={['btn', p.destacado ? 'btn-primario' : 'btn-borde']} href={enlaceWhatsapp(`Hola, me interesa el plan ${p.nombre} de AtenaSkool.`)} target="_blank" rel="noopener">Quiero el plan {p.nombre}</a>
+          <ul>
+            {p.asistente && <li class="ia"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={destello} />{p.asistente}</li>}
+            {p.incluye.map((x) => <li>{x}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <div class="extras" data-r>
+      <h3>¿Necesitas más?</h3>
+      <p>Todos los precios incluyen IGV. Puedes sumar alumnos, usuarios o locales adicionales cuando lo necesites. ¿Buscas algo distinto? <a class="enlace-wa" href={enlaceWhatsapp('Hola, quiero armar un plan de AtenaSkool a mi medida.')} target="_blank" rel="noopener">Escríbenos y armamos tu plan.</a></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .periodo { display: inline-flex; gap: 4px; margin-top: 32px; padding: 5px; border-radius: 999px; background: var(--superficie); }
+  .periodo button { border: 0; cursor: pointer; padding: 10px 20px; border-radius: 999px; background: transparent; font-weight: 700; transition: background-color 200ms, color 200ms; }
+  .periodo button[aria-checked='true'] { background: var(--tinta); color: #fff; }
+  .periodo span { color: var(--coral); margin-left: 4px; }
+  .periodo button[aria-checked='true'] span { color: var(--marca-clara); }
+  @media (max-width: 1200px) { .tarjetas { --n: 2 !important; } }
+  .tarjetas { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 16px; margin-top: 32px; align-items: start; }
+  .plan { position: relative; background: var(--superficie); border-radius: 22px; padding: 30px 28px; display: flex; flex-direction: column; transition: transform 300ms var(--ease); }
+  .plan:hover { transform: translateY(-6px); }
+  .destacado { background: var(--noche); color: var(--noche-texto); }
+  .destacado h3, .destacado .precio { color: #fff; }
+  .sello { position: absolute; top: 22px; right: 22px; background: var(--marca-clara); color: var(--noche); font-weight: 800; font-size: 0.82rem; padding: 5px 12px; border-radius: 999px; }
+  h3 { font-size: 1.6rem; }
+  .para { margin-top: 8px; font-size: 0.96rem; min-height: 3em; }
+  .precio { margin-top: 22px; display: flex; align-items: baseline; gap: 4px; font-family: var(--f-marca); }
+  .precio b { font-size: clamp(3rem, 5vw, 4.2rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; transition: opacity 200ms; }
+  .precio b.cambia { opacity: 0; }
+  .mon { font-weight: 800; font-size: 1.2rem; align-self: flex-start; margin-top: 8px; }
+  .per { font-weight: 700; font-size: 1rem; opacity: 0.75; }
+  .nota { font-size: 0.88rem; opacity: 0.8; margin-top: 6px; min-height: 1.4em; }
+  .plan .btn { margin-top: 22px; justify-content: center; }
+  .destacado .btn-primario { background: var(--marca-clara); color: var(--noche); }
+  .plan ul { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; }
+  .plan li { display: flex; gap: 10px; font-size: 0.95rem; }
+  .plan li::before { content: ''; flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: var(--menta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a6668' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat; }
+  /* Asistente de IA: resaltado primero (como en Farmy) */
+  .plan li.ia { align-items: center; gap: 8px; width: max-content; max-width: 100%; padding: 6px 13px 6px 10px; border-radius: 999px; font-weight: 800;
+    color: var(--noche); background: linear-gradient(100deg, var(--menta), #e8f6f3 60%, #fdf3d8); }
+  .plan li.ia::before { display: none; }
+  .plan li.ia svg { flex: none; color: var(--marca); animation: titila 3.2s var(--ease) infinite; }
+  .destacado li.ia { background: linear-gradient(100deg, var(--marca-clara), #c9efea 60%, #fde7a8); }
+  .destacado li.ia svg { color: var(--marca-oscura); }
+  @keyframes titila { 0%, 70%, 100% { transform: scale(1) rotate(0); } 80% { transform: scale(1.18) rotate(12deg); } 90% { transform: scale(.96) rotate(-4deg); } }
+  @media (prefers-reduced-motion: reduce) { .plan li.ia svg { animation: none; } }
+  .extras { margin-top: 40px; display: grid; grid-template-columns: auto 1fr; gap: 12px 40px; align-items: center; background: var(--menta); border-radius: 22px; padding: 28px; }
+  .extras h3 { font-size: 1.35rem; }
+  .enlace-wa { color: var(--marca-oscura); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  @media (hover: hover) { .enlace-wa:hover { color: var(--tinta); } }
+  .extras p { font-size: 0.96rem; }
+  @media (max-width: 960px) { .tarjetas { grid-template-columns: 1fr; max-width: 560px; } .extras { grid-template-columns: 1fr; } }
+</style>

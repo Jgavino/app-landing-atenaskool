@@ -1,0 +1,41 @@
+---
+const items = [
+  { t: 'Cada colegio, aislado', d: 'La base de datos separa la información de cada colegio fila por fila: nadie ve la de otro.' },
+  { t: 'Permisos por perfil', d: 'El docente ve sus cursos y secciones; tesorería no toca notas; la familia solo ve a sus hijos.' },
+  { t: 'Periodos que se cierran', d: 'Cuando coordinación cierra el bimestre, las notas ya no cambian sin reabrirlo y queda registrado.' },
+  { t: 'Auditoría de acciones sensibles', d: 'Matrículas, notas, cobros, anulaciones y constancias quedan con su autor, fecha y hora.' },
+  { t: 'Datos de menores, protegidos', d: 'Cumple la Ley 29733: la verificación pública de constancias solo muestra datos parciales.' },
+  { t: 'Ni nuestro equipo ve las notas', d: 'El soporte de AtenaSkool administra tu cuenta, pero no tiene acceso a notas ni a datos de los alumnos.' },
+];
+---
+<section class="seccion oscuro seguridad">
+  <div class="contenedor rejilla">
+    <div class="cabeza">
+      <h2 class="titulo" data-r>La información de tus alumnos, protegida</h2>
+      <p class="intro" data-r style="--i:1">Los datos de menores piden más cuidado. AtenaSkool está construido sobre PostgreSQL con seguridad desde el diseño.</p>
+      <img class="mascota" src="/marca/atena-saludo.svg" alt="" width="512" height="512" data-r style="--i:2" />
+    </div>
+    <ul>
+      {items.map((x, i) => (
+        <li data-r style={`--i:${i % 3}`}>
+          <h3>{x.t}</h3><p>{x.d}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .rejilla { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .mascota { width: 150px; margin-top: 28px; animation: flota 4s ease-in-out infinite; }
+  @keyframes flota { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  ul { gap: 40px 48px; }
+  li { padding-left: 20px; position: relative; }
+  li::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; border-radius: 4px; background: var(--marca); transition: background-color 300ms; }
+  li:hover::before { background: var(--marca-clara); }
+  h3 { font-size: 1.4rem; letter-spacing: -0.015em; }
+  li p { margin-top: 8px; font-size: 0.96rem; color: var(--noche-texto); }
+  @media (max-width: 900px) { .rejilla { grid-template-columns: 1fr; } .cabeza { position: static; } .mascota { display: none; } }
+  @media (max-width: 560px) { ul { grid-template-columns: 1fr; } }
+</style>

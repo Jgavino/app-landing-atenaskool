@@ -1,0 +1,36 @@
+---
+const pasos = [
+  { t: 'Conversamos', d: 'Entendemos cómo trabaja tu colegio y te mostramos AtenaSkool en una videollamada con datos de ejemplo.' },
+  { t: 'Configuramos tu colegio', d: 'Año escolar, niveles, secciones, áreas del CNEB, docentes, horarios, pensiones y perfiles de tu equipo.' },
+  { t: 'Capacitamos a tu equipo', d: 'Secretaría, tesorería y docentes aprenden en sesiones cortas. Las pantallas se explican solas.' },
+  { t: '¡A clases!', d: 'Matriculas, tomas asistencia, registras notas y cobras desde el primer día; las familias entran a su portal.' },
+];
+---
+<section class="seccion pasos">
+  <div class="contenedor">
+    <h2 class="titulo" data-r>De la demo a tu primer día de clases</h2>
+    <p class="intro" data-r style="--i:1">No estás solo en el arranque: te acompañamos paso a paso hasta que tu colegio esté en marcha.</p>
+    <ol>
+      {pasos.map((p, i) => (
+        <li data-r style={`--i:${i}`}>
+          <span class="n" aria-hidden="true">{i + 1}</span>
+          <h3>{p.t}</h3>
+          <p>{p.d}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pasos { background: var(--superficie); }
+  ol { list-style: none; padding: 0; margin: clamp(48px, 6vw, 80px) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; counter-reset: paso; }
+  li { position: relative; padding: 28px 24px 30px; border-radius: var(--radio); background: var(--fondo); }
+  .n { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--marca); color: #fff; font-family: var(--f-marca); font-weight: 900; font-size: 1.4rem; margin-bottom: 22px; transition: transform 300ms var(--ease); }
+  li:hover .n { transform: rotate(-8deg) scale(1.06); }
+  li:not(:last-child)::after { content: ''; position: absolute; top: 53px; right: -20px; width: 20px; height: 3px; background: var(--menta); }
+  h3 { font-size: 1.3rem; }
+  li p { margin-top: 10px; font-size: 0.98rem; }
+  @media (max-width: 900px) { ol { grid-template-columns: 1fr 1fr; } li::after { display: none; } }
+  @media (max-width: 560px) { ol { grid-template-columns: 1fr; } }
+</style>

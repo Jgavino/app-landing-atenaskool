@@ -1,0 +1,58 @@
+---
+// Pie con la misma estructura que la landing de Farmy: cierre (titular + WhatsApp y redes) y franja legal.
+import IconoRed from './IconoRed.astro';
+import { SITIO, REDES, enlaceWhatsapp } from '../data/sitio';
+const anio = new Date().getFullYear();
+---
+<footer class="pie">
+  <div class="contenedor cierre">
+    <h2 class="titular">Tu próximo año escolar, en AtenaSkool.</h2>
+    <!-- En el celular, WhatsApp y redes van centrados (el titular sigue a la izquierda) -->
+    <div class="acciones">
+      <a class="whatsapp" href={enlaceWhatsapp('Hola, quiero conocer AtenaSkool para mi colegio.')} target="_blank" rel="noopener">
+        <IconoRed red="whatsapp" tam={20} />WhatsApp {SITIO.whatsappTexto}
+      </a>
+      {REDES.length > 0 && (
+        <nav aria-label="Redes de AtenaSkool" class="redes">
+          {REDES.map((r) => (
+            <a href={r.url} target="_blank" rel="noopener" aria-label={`AtenaSkool en ${r.nombre}`} title={r.nombre}><IconoRed red={r.red} tam={20} /></a>
+          ))}
+        </nav>
+      )}
+    </div>
+  </div>
+  <div class="franja">
+    <div class="contenedor legal">
+      <span>© {anio} {SITIO.empresa}. Todos los derechos reservados.</span>
+      <nav aria-label="Enlaces del pie">
+        <a href={`${SITIO.app}/legal/terminos`}>Términos</a><a href={`${SITIO.app}/legal/privacidad`}>Privacidad</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pie { background: var(--noche); color: var(--noche-texto); }
+  .cierre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; padding-block: 80px; }
+  .titular { font-family: var(--f-marca); font-weight: 900; font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; color: #fff; max-width: 16ch; }
+  .acciones { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .whatsapp { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 999px; background: var(--marca-clara); color: var(--noche); font-weight: 800; text-decoration: none; transition: background-color 160ms, transform 160ms var(--ease); }
+  .whatsapp:active { transform: scale(0.97); }
+  .redes { display: flex; gap: 10px; }
+  .redes a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: var(--noche-texto); background: rgb(255 255 255 / 0.07); border: 1px solid rgb(255 255 255 / 0.14); transition: background-color 150ms, color 150ms; }
+  @media (hover: hover) and (pointer: fine) {
+    .whatsapp:hover { background: #fff; }
+    .redes a:hover { background: var(--marca-clara); color: var(--noche); }
+    .legal a:hover { color: #fff; }
+  }
+  .whatsapp:focus-visible, .redes a:focus-visible { outline: 2px solid var(--marca-clara); outline-offset: 3px; }
+  .franja { border-top: 1px solid rgb(255 255 255 / 0.1); }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 40px; padding-block: 32px; font-size: 0.875rem; }
+  .legal nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .legal a { color: var(--noche-texto); text-decoration: none; }
+  @media (max-width: 640px) {
+    .acciones { width: 100%; align-items: center; }
+    .legal { flex-direction: column; text-align: center; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .whatsapp, .redes a { transition: none; } }
+</style>

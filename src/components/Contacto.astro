@@ -1,0 +1,65 @@
+---
+import { SITIO } from '../data/sitio';
+import type { VistaPlanes } from '../lib/planes';
+interface Props { vista: VistaPlanes }
+const { vista } = Astro.props;
+---
+<section id="contacto" class="seccion oscuro contacto">
+  <div class="contenedor rejilla">
+    <div>
+      <h2 class="titulo" data-r>Lleva tu colegio al siguiente nivel</h2>
+      <p class="intro" data-r style="--i:1">Agenda una demo gratuita y sin compromiso. Te mostramos AtenaSkool con un colegio de ejemplo y resolvemos todas tus preguntas.</p>
+      <dl data-r style="--i:2">
+        <div><dt>WhatsApp</dt><dd><a href={`https://wa.me/${SITIO.whatsapp}`} target="_blank" rel="noopener">{SITIO.whatsappTexto}</a></dd></div>
+        <div><dt>Demo</dt><dd>Por videollamada, en todo el Perú</dd></div>
+      </dl>
+    </div>
+
+    <form class="form" data-contacto data-r style="--i:1" action={`https://wa.me/${SITIO.whatsapp}`} method="get" target="_blank">
+      <h3>Solicita tu demo</h3>
+      <label>Tu nombre<input name="nombre" required autocomplete="name" /></label>
+      <label>Colegio<input name="colegio" required autocomplete="organization" /></label>
+      <div class="dos">
+        <label>Alumnos
+          <select name="alumnos">
+            <option value="">Selecciona…</option>
+            <option>Menos de 150</option><option>150 a 400</option><option>400 a 1000</option><option>Más de 1000</option>
+          </select>
+        </label>
+        <label>Plan de interés
+          <select name="plan">
+            <option>Aún no lo sé</option>
+            {vista.tarjetas.map((p) => <option>{p.nombre}</option>)}
+          </select>
+        </label>
+      </div>
+      <label>Teléfono o WhatsApp<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" /></label>
+      <label>Mensaje<textarea name="mensaje" rows="3" placeholder="Cuéntanos qué niveles y cuántos locales tienes"></textarea></label>
+      <input type="hidden" name="text" value="Hola, quiero una demo de AtenaSkool." />
+      <button class="btn btn-primario" type="submit">Quiero mi demo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="ayuda">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .contacto { padding-bottom: clamp(72px, 8vw, 112px); }
+  dl { margin: 36px 0 0; display: grid; gap: 18px; }
+  dt { font-size: 0.9rem; color: var(--noche-texto); }
+  dd { margin: 2px 0 0; font-family: var(--f-marca); font-weight: 800; font-size: 1.5rem; color: #fff; }
+  dd a { text-decoration: none; }
+  dd a:hover { color: var(--marca-clara); }
+  .form { background: var(--superficie); color: var(--tinta); border-radius: 22px; padding: clamp(22px, 3vw, 34px); display: grid; gap: 14px; }
+  .form h3 { color: var(--tinta); font-size: 1.6rem; margin-bottom: 4px; }
+  label { display: grid; gap: 6px; font-weight: 650; font-size: 0.92rem; }
+  input, select, textarea { font: inherit; font-weight: 400; color: var(--tinta); background: var(--fondo); border: 1.5px solid var(--linea); border-radius: 12px; padding: 12px 14px; min-height: 48px; transition: border-color 160ms, box-shadow 160ms; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--marca); box-shadow: 0 0 0 4px var(--menta); }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form .btn { justify-content: center; margin-top: 6px; }
+  .ayuda { font-size: 0.86rem; color: var(--tinta-2); text-align: center; }
+  @media (max-width: 900px) { .rejilla { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .dos { grid-template-columns: 1fr; } }
+</style>

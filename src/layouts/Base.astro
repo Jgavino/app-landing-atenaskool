@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+interface Props { titulo: string; descripcion: string }
+const { titulo, descripcion } = Astro.props;
+const canonico = new URL(Astro.url.pathname, Astro.site);
+const imagen = new URL('/producto/inicio.jpg', Astro.site);
+---
+<!doctype html>
+<html lang="es-PE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={canonico} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#172452" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={imagen} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/pagina.ts';
+    </script>
+  </body>
+</html>

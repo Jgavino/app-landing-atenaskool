@@ -1,0 +1,48 @@
+---
+const fila1 = ['Nidos', 'Inicial 3, 4 y 5 años', 'Primaria', 'Secundaria', 'Colegios privados', 'Colegios parroquiales', 'Academias', 'Cunas'];
+const fila2 = ['Directores', 'Docentes y tutores', 'Coordinación', 'Secretaría', 'Tesorería', 'Auxiliares', 'Padres de familia', 'Estudiantes'];
+const cifras = [
+  { n: 3, s: '', t: 'niveles de la EBR: Inicial, Primaria y Secundaria' },
+  { n: 7, s: '', t: 'perfiles listos: dirección, secretaría, coordinación, docente, tutor, auxiliar y tesorería' },
+  { n: 16, s: '', t: 'feriados nacionales cargados en el calendario' },
+  { n: 100, s: '%', t: 'en la web: computadora, tablet o celular' },
+];
+---
+<section id="para-quien" class="para">
+  <h2 class="contenedor lema" data-r>Hecho para quienes educan todos los días</h2>
+  <div class="cinta" aria-hidden="true">
+    <div class="pista">{[...fila1, ...fila1].map((t) => <span>{t}</span>)}</div>
+  </div>
+  <div class="cinta inversa" aria-hidden="true">
+    <div class="pista">{[...fila2, ...fila2].map((t) => <span>{t}</span>)}</div>
+  </div>
+  <p class="sr">Para nidos y colegios de Inicial, Primaria y Secundaria: dirección, docentes, secretaría, tesorería y familias.</p>
+
+  <div class="contenedor cifras">
+    {cifras.map((c, i) => (
+      <div class="cifra" data-r style={`--i:${i}`}>
+        <b><span data-cuenta={c.n}>{c.n}</span>{c.s}</b>
+        <p>{c.t}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .para { padding: 96px 0 clamp(88px, 10vw, 140px); overflow: hidden; }
+  .lema { font-size: clamp(1.5rem, 2.6vw, 2.2rem); max-width: 24ch; margin-bottom: 36px; }
+  .cinta { overflow: hidden; padding-block: 6px; }
+  .pista { display: flex; gap: 12px; width: max-content; animation: desliza 46s linear infinite; }
+  .inversa .pista { animation-direction: reverse; animation-duration: 52s; }
+  .cinta:hover .pista { animation-play-state: paused; }
+  .pista { gap: 0; }
+  .pista span { white-space: nowrap; font-family: var(--f-marca); font-weight: 850; font-size: clamp(1.6rem, 3.2vw, 2.6rem); letter-spacing: -0.02em; padding-inline: 0.5em; }
+  .pista span::after { content: '·'; margin-left: 1em; color: var(--marca); }
+  .inversa .pista span { color: var(--marca-oscura); }
+  @keyframes desliza { to { transform: translateX(-50%); } }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .cifras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: clamp(64px, 8vw, 112px); }
+  .cifra b { font-family: var(--f-marca); font-weight: 900; font-size: clamp(3.4rem, 7vw, 6rem); line-height: 1; letter-spacing: -0.04em; color: var(--marca); font-variant-numeric: tabular-nums; }
+  .cifra p { margin-top: 10px; font-size: 1.02rem; max-width: 22ch; }
+  @media (max-width: 820px) { .cifras { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

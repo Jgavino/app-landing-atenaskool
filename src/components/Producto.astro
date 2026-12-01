@@ -1,0 +1,39 @@
+---
+const vistas = [
+  { id: 'notas', t: 'Notas', img: 'registro', d: 'Registro auxiliar por competencias: escribe y pasa con Tab. Los calificativos B y C piden su conclusión descriptiva.' },
+  { id: 'horarios', t: 'Horarios', img: 'horarios', d: 'Elige el curso y toca las horas. Si el docente ya dicta en otra sección a esa hora, no te deja.' },
+  { id: 'asistencia', t: 'Asistencia', img: 'asistencia', d: 'Todos presentes en un toque y marcas solo las excepciones. También con el carné QR en la puerta.' },
+  { id: 'pensiones', t: 'Pensiones', img: 'pensiones', d: 'Cobrado del mes, vencido y morosidad por sección, con recordatorio por WhatsApp al apoderado.' },
+  { id: 'reportes', t: 'Reportes', img: 'reportes', d: 'Matrícula por sección, asistencia, rendimiento e ingresos, listos para la UGEL o la promotoría.' },
+];
+---
+<section id="producto" class="seccion oscuro producto">
+  <div class="contenedor">
+    <h2 class="titulo" data-r>Pensado para el día a día del colegio</h2>
+    <p class="intro" data-r style="--i:1">Pantallas claras, que se entienden sin manual. Así se ve AtenaSkool por dentro.</p>
+    <div class="pestanas" role="tablist" aria-label="Pantallas de AtenaSkool" data-pestanas data-r style="--i:2">
+      {vistas.map((v, i) => (
+        <button role="tab" id={`tab-${v.id}`} aria-controls={`panel-${v.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{v.t}</button>
+      ))}
+    </div>
+    {vistas.map((v, i) => (
+      <div class="panel" id={`panel-${v.id}`} role="tabpanel" aria-labelledby={`tab-${v.id}`} hidden={i !== 0}>
+        <p class="desc">{v.d}</p>
+        <figure class="pantalla"><img src={`/producto/${v.img}.jpg`} width="1600" height="1000" alt={`${v.t} en AtenaSkool`} loading="lazy" /></figure>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .pestanas { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 40px; }
+  .pestanas button { position: relative; overflow: hidden; border: 0; cursor: pointer; padding: 11px 20px; border-radius: 999px; background: rgb(255 255 255 / .08); color: var(--noche-texto); font-weight: 700; }
+  .pestanas button[aria-selected='true'] { background: #fff; color: var(--noche); }
+  .pestanas button[aria-selected='true']::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--ambar); transform-origin: left; animation: avance var(--dur, 7s) linear; }
+  .pestanas.pausado button::after { display: none; }
+  @keyframes avance { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .desc { margin-top: 24px; max-width: 62ch; }
+  .pantalla { margin: 24px 0 0; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 80px -40px rgb(0 0 0 / .7); border: 1px solid rgb(255 255 255 / .08); }
+  .panel:not([hidden]) .pantalla { animation: aparece 600ms var(--ease); }
+  @keyframes aparece { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: none; } }
+</style>
