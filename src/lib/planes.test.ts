@@ -15,6 +15,10 @@ describe('planes', () => {
     expect(v.tarjetas[0].incluye).toContain('Portal de apoderados y alumnos');
     expect(v.tarjetas[2].incluye.join(' ')).toContain('Usuarios ilimitados');
     expect(v.desde).toBe('149');
+    expect(v.tarjetas[1].incluye).toContain('Boletas y facturas electrónicas SUNAT');
+    expect(v.tarjetas[1].incluye).toContain('Avisos por WhatsApp');
+    expect(v.tarjetas[0].asistente).toBeNull();
+    expect(v.tarjetas[2].asistente).toMatch(/avanzado/);
   });
   it('si la base responde mal, vuelve a los planes base', async () => {
     const f = (async () => new Response('x', { status: 500 })) as unknown as typeof fetch;

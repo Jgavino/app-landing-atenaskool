@@ -14,10 +14,10 @@ export const PLANES_BASE: PlanesPublicos = {
   planes: [
     { codigo: 'inicia', nombre: 'Inicia', precio_mensual: 149, precio_anual: 1490, alumnos_incluidos: 150, usuarios_incluidos: 10, sedes_incluidas: 1, sunat: false,
       funciones: ['Horarios', 'Pensiones y caja', 'Constancias y certificados', 'Comunicados', 'Portal de apoderados y alumnos', 'Consulta DNI/RUC'] },
-    { codigo: 'colegio', nombre: 'Colegio', precio_mensual: 299, precio_anual: 2990, alumnos_incluidos: 400, usuarios_incluidos: 30, sedes_incluidas: 1, sunat: true,
-      funciones: ['Horarios', 'Pensiones y caja', 'Constancias y certificados', 'Comunicados', 'Portal de apoderados y alumnos', 'Asistencia con carné QR', 'Asistencia del personal', 'Consulta DNI/RUC'] },
-    { codigo: 'institucion', nombre: 'Institución', precio_mensual: 549, precio_anual: 5490, alumnos_incluidos: 1000, usuarios_incluidos: -1, sedes_incluidas: 2, sunat: true,
-      funciones: ['Horarios', 'Pensiones y caja', 'Constancias y certificados', 'Comunicados', 'Portal de apoderados y alumnos', 'Asistencia con carné QR', 'Asistencia del personal', 'Consulta DNI/RUC', 'Perfiles personalizados', 'Auditoría'] },
+    { codigo: 'colegio', nombre: 'Colegio', precio_mensual: 299, precio_anual: 2990, alumnos_incluidos: 400, usuarios_incluidos: 30, sedes_incluidas: 1, sunat: true, asistente_ia: 'basico',
+      funciones: ['Horarios', 'Pensiones y caja', 'Constancias y certificados', 'Comunicados', 'Portal de apoderados y alumnos', 'Asistencia con carné QR', 'Asistencia del personal', 'Consulta DNI/RUC', 'Avisos por WhatsApp', 'Pago en línea'] },
+    { codigo: 'institucion', nombre: 'Institución', precio_mensual: 549, precio_anual: 5490, alumnos_incluidos: 1000, usuarios_incluidos: -1, sedes_incluidas: 2, sunat: true, asistente_ia: 'avanzado',
+      funciones: ['Horarios', 'Pensiones y caja', 'Constancias y certificados', 'Comunicados', 'Portal de apoderados y alumnos', 'Asistencia con carné QR', 'Asistencia del personal', 'Consulta DNI/RUC', 'Avisos por WhatsApp', 'Pago en línea', 'Perfiles personalizados', 'Auditoría'] },
   ],
 };
 
@@ -52,10 +52,15 @@ const PARA: Record<string, string> = {
   institucion: 'Para la institución con varios niveles, perfiles propios y auditoría.',
 };
 const DESTACADO = 'colegio';
-const BASE = ['Matrícula, asistencia y notas con escala del CNEB', 'Libretas, calendario, permisos y reportes', 'Importa tus alumnos desde Excel'];
+const BASE = ['Matrícula, asistencia y notas con escala del CNEB', 'Libretas, calendario, permisos y reportes', 'Importa tus alumnos desde Excel',
+  'App de familias para el celular', 'Archivos para SIAGIE'];
+const ASISTENTE: Record<string, string> = {
+  basico: 'Asistente IA por WhatsApp',
+  avanzado: 'Asistente IA avanzado',
+};
 export const puntosDetalle = (t: string | null | undefined) => (t ?? '').split('|').map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
 
-export interface Tarjeta { codigo: string; nombre: string; para: string; destacado: boolean; mensual: string; anual: string; anualAlMes: string; incluye: string[] }
+export interface Tarjeta { codigo: string; nombre: string; para: string; destacado: boolean; mensual: string; anual: string; anualAlMes: string; incluye: string[]; asistente: string | null }
 export interface VistaPlanes { tarjetas: Tarjeta[]; descuento: number; diasPrueba: number; desde: string }
 
 /** La primera tarjeta lista todo; las siguientes, «Todo lo de …» y solo lo que cambia. */
@@ -68,11 +73,12 @@ export function armarPlanes(d: PlanesPublicos): VistaPlanes {
     incluye.push(`${limite(p.alumnos_incluidos, 'alumno', 'alumnos')} · ${limite(p.usuarios_incluidos, 'usuario', 'usuarios')} · ${limite(p.sedes_incluidas, 'local', 'locales')}`);
     if (!ant) incluye.push(...BASE);
     incluye.push(...(ant ? p.funciones.filter((f) => !ant.funciones.includes(f)) : p.funciones));
-    if (p.sunat && (!ant || !ant.sunat)) incluye.push('Boletas y facturas SUNAT (próximamente)');
+    if (p.sunat && (!ant || !ant.sunat)) incluye.push('Boletas y facturas electrónicas SUNAT');
+    const ia = p.asistente_ia && p.asistente_ia !== 'ninguno' && p.asistente_ia !== ant?.asistente_ia ? ASISTENTE[p.asistente_ia] ?? null : null;
     return {
       codigo: p.codigo, nombre: p.nombre, para: PARA[p.codigo] ?? '', destacado: p.codigo === DESTACADO,
       mensual: monto(p.precio_mensual), anual: monto(p.precio_anual), anualAlMes: monto(Math.round((Number(p.precio_anual) / 12) * 100) / 100),
-      incluye: [...puntosDetalle(p.detalle), ...incluye],
+      incluye: [...puntosDetalle(p.detalle), ...incluye], asistente: ia,
     };
   });
   return { tarjetas, descuento: Number(d.descuento_anual_pct) || 0, diasPrueba: Number(d.dias_prueba) || 0,
