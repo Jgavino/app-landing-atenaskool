@@ -5,13 +5,14 @@ describe('planes', () => {
   it('sin configuración usa los planes base', async () => {
     const r = await obtenerPlanes({});
     expect(r.enVivo).toBe(false);
-    expect(r.datos.planes.length).toBe(4);
+    expect(r.datos.planes.length).toBe(3);
   });
   it('arma tarjetas ordenadas por precio y con lo que suma cada plan', () => {
     const v = armarPlanes(PLANES_BASE);
-    expect(v.tarjetas.map((t) => t.codigo)).toEqual(['inicia', 'colegio', 'institucion', 'corporativo']);
+    expect(v.tarjetas.map((t) => t.codigo)).toEqual(['inicia', 'colegio', 'institucion']);
+    expect(v.tarjetas[1].anual).toBe('2,990');
     expect(v.tarjetas[1].incluye[0]).toBe('Todo lo de Inicia');
-    expect(v.tarjetas[1].incluye).toContain('Portal de familias');
+    expect(v.tarjetas[0].incluye).toContain('Portal de apoderados y alumnos');
     expect(v.tarjetas[2].incluye.join(' ')).toContain('Usuarios ilimitados');
     expect(v.desde).toBe('149');
   });

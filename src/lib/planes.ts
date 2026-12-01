@@ -10,16 +10,14 @@ export interface PlanesPublicos { descuento_anual_pct: number; dias_prueba: numb
 
 /** Lo que se muestra si la base no responde: los planes iniciales de AtenaSkool. */
 export const PLANES_BASE: PlanesPublicos = {
-  descuento_anual_pct: 15, dias_prueba: 30,
+  descuento_anual_pct: 17, dias_prueba: 30,
   planes: [
-    { codigo: 'inicia', nombre: 'Inicia', precio_mensual: 149, precio_anual: 1520, alumnos_incluidos: 150, usuarios_incluidos: 10, sedes_incluidas: 1, sunat: false,
-      funciones: ['Horarios', 'Constancias y certificados', 'Comunicados', 'Consulta de DNI y RUC'] },
-    { codigo: 'colegio', nombre: 'Colegio', precio_mensual: 299, precio_anual: 3050, alumnos_incluidos: 400, usuarios_incluidos: 30, sedes_incluidas: 1, sunat: true,
-      funciones: ['Horarios', 'Pensiones y caja', 'Constancias y certificados', 'Comunicados', 'Portal de familias', 'Asistencia con QR', 'Asistencia del personal', 'Consulta de DNI y RUC'] },
-    { codigo: 'institucion', nombre: 'Institución', precio_mensual: 549, precio_anual: 5600, alumnos_incluidos: 1000, usuarios_incluidos: -1, sedes_incluidas: 2, sunat: true,
-      funciones: ['Horarios', 'Pensiones y caja', 'Constancias y certificados', 'Comunicados', 'Portal de familias', 'Asistencia con QR', 'Asistencia del personal', 'Consulta de DNI y RUC', 'Perfiles personalizados', 'Auditoría'] },
-    { codigo: 'corporativo', nombre: 'Corporativo', precio_mensual: 999, precio_anual: 10190, alumnos_incluidos: -1, usuarios_incluidos: -1, sedes_incluidas: 5, sunat: true,
-      funciones: ['Horarios', 'Pensiones y caja', 'Constancias y certificados', 'Comunicados', 'Portal de familias', 'Asistencia con QR', 'Asistencia del personal', 'Consulta de DNI y RUC', 'Perfiles personalizados', 'Auditoría'] },
+    { codigo: 'inicia', nombre: 'Inicia', precio_mensual: 149, precio_anual: 1490, alumnos_incluidos: 150, usuarios_incluidos: 10, sedes_incluidas: 1, sunat: false,
+      funciones: ['Horarios', 'Pensiones y caja', 'Constancias y certificados', 'Comunicados', 'Portal de apoderados y alumnos', 'Consulta DNI/RUC'] },
+    { codigo: 'colegio', nombre: 'Colegio', precio_mensual: 299, precio_anual: 2990, alumnos_incluidos: 400, usuarios_incluidos: 30, sedes_incluidas: 1, sunat: true,
+      funciones: ['Horarios', 'Pensiones y caja', 'Constancias y certificados', 'Comunicados', 'Portal de apoderados y alumnos', 'Asistencia con carné QR', 'Asistencia del personal', 'Consulta DNI/RUC'] },
+    { codigo: 'institucion', nombre: 'Institución', precio_mensual: 549, precio_anual: 5490, alumnos_incluidos: 1000, usuarios_incluidos: -1, sedes_incluidas: 2, sunat: true,
+      funciones: ['Horarios', 'Pensiones y caja', 'Constancias y certificados', 'Comunicados', 'Portal de apoderados y alumnos', 'Asistencia con carné QR', 'Asistencia del personal', 'Consulta DNI/RUC', 'Perfiles personalizados', 'Auditoría'] },
   ],
 };
 
@@ -52,10 +50,9 @@ const PARA: Record<string, string> = {
   inicia: 'Para el colegio pequeño o el nido que deja el cuaderno y el Excel.',
   colegio: 'Para el colegio que cobra pensiones y quiere a las familias conectadas.',
   institucion: 'Para la institución con varios niveles, perfiles propios y auditoría.',
-  corporativo: 'Para redes de colegios con varios locales.',
 };
 const DESTACADO = 'colegio';
-const BASE = ['Matrícula, asistencia y notas con escala del CNEB', 'Libretas, calendario, permisos y reportes'];
+const BASE = ['Matrícula, asistencia y notas con escala del CNEB', 'Libretas, calendario, permisos y reportes', 'Importa tus alumnos desde Excel'];
 export const puntosDetalle = (t: string | null | undefined) => (t ?? '').split('|').map((x) => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
 
 export interface Tarjeta { codigo: string; nombre: string; para: string; destacado: boolean; mensual: string; anual: string; anualAlMes: string; incluye: string[] }
@@ -71,7 +68,7 @@ export function armarPlanes(d: PlanesPublicos): VistaPlanes {
     incluye.push(`${limite(p.alumnos_incluidos, 'alumno', 'alumnos')} · ${limite(p.usuarios_incluidos, 'usuario', 'usuarios')} · ${limite(p.sedes_incluidas, 'local', 'locales')}`);
     if (!ant) incluye.push(...BASE);
     incluye.push(...(ant ? p.funciones.filter((f) => !ant.funciones.includes(f)) : p.funciones));
-    if (p.sunat && (!ant || !ant.sunat)) incluye.push('Listo para boletas y facturas SUNAT');
+    if (p.sunat && (!ant || !ant.sunat)) incluye.push('Boletas y facturas SUNAT (próximamente)');
     return {
       codigo: p.codigo, nombre: p.nombre, para: PARA[p.codigo] ?? '', destacado: p.codigo === DESTACADO,
       mensual: monto(p.precio_mensual), anual: monto(p.precio_anual), anualAlMes: monto(Math.round((Number(p.precio_anual) / 12) * 100) / 100),
