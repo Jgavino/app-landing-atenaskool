@@ -11,8 +11,10 @@ const faq = [
   { p: '¿Cómo funcionan las pensiones?', r: 'Defines la matrícula y las pensiones del año y el sistema genera el cronograma de cada alumno, con becas y descuentos. En caja cobras con efectivo, Yape, Plin, tarjeta o transferencia y entregas un recibo. Las pensiones de educación están exoneradas de IGV.' },
   { p: '¿Puedo emitir constancias?', r: 'Sí: de matrícula, de estudios, de vacante, de no adeudo, de conducta y certificados de estudios. Cada una lleva número correlativo y un código que cualquier institución puede verificar en línea.' },
   { p: '¿Mis datos son míos?', r: 'Sí. Puedes exportar a Excel alumnos, matrículas, asistencia, notas, cobros y reportes en cualquier momento.' },
+  { p: '¿Puedo pasar mis alumnos desde Excel?', r: 'Sí. Descargas la plantilla, copias tus alumnos y apoderados, y AtenaSkool los registra y matricula en su sección. Te dice qué filas faltan corregir.' },
+  { p: '¿Y si mi colegio es más grande?', r: 'Con más de 1 000 alumnos, tres o más locales o una red de colegios armamos un plan Personalizado, desde S/ 0.50 por alumno al mes.' },
   { p: '¿Puedo tener varios locales?', r: 'Sí. Según tu plan incluyes uno o más locales y puedes sumar locales adicionales, cada uno con sus cajas y aulas.' },
-  { p: '¿Hay permanencia mínima?', r: `Los planes mensuales no tienen permanencia.${vista.descuento > 0 ? ` Si pagas el año por adelantado, tienes ${vista.descuento}% de descuento.` : ''}${vista.diasPrueba > 0 ? ` Además, empiezas con ${vista.diasPrueba} días de prueba.` : ''}` },
+  { p: '¿Hay permanencia mínima?', r: `Los planes mensuales no tienen permanencia.${vista.descuento > 0 ? ` Si pagas el año por adelantado, pagas solo 10 mensualidades.` : ''}${vista.diasPrueba > 0 ? ` Además, empiezas con ${vista.diasPrueba} días de prueba.` : ''}` },
   { p: '¿Incluye clases en vivo o grabaciones?', r: 'No. AtenaSkool se enfoca en la gestión del colegio. Para clases virtuales puedes seguir usando la plataforma que prefieras.' },
 ];
 ---
